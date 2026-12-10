@@ -10,7 +10,7 @@ Educational web application built with Python (Flask + SQLite) following the **S
 - **Database** (from Iteration 3): SQLite (`database.db`) via `sqlite3`
 - **Testing**: `pytest` (Flask test client + temporary database copy)
 - **SDD Framework**: GitHub Spec Kit (`v1.5.0`)
-- **AI Assistant**: Zed AI Coding Agent (configured via `AGENTS.md` and `.github/skills/`)
+- **AI Assistant**: Antigravity (configured via `AGENTS.md` and `.github/skills/`)
 
 ## Project Structure
 - `main.py` — Flask application entry point (added in Iteration 1 implementation)
