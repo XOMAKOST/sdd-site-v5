@@ -47,6 +47,7 @@ Every acceptance criterion in `spec.md` maps 1-to-1 to one or more `pytest` func
 | `test_ac_10_1_unsupported_write_methods_return_405` | `FR-10` / `AC-10.1` | `POST` to `/`, `/poem`, `/table`, `/about`; `PUT /table`; `DELETE /about` | Status `405` on every write request |
 | `test_ac_11_1_unknown_query_params_ignored` | `FR-11` / `AC-11.1` | `GET /?unexpected=1&x=test`, `GET /poem?foo=bar`, `GET /table?sort=desc`, `GET /about?id=99` | Status `200`; normal page content rendered; no `Traceback` / error leakage |
 | `test_ac_12_1_trailing_slash_routes_resolve` | `FR-12` / `AC-12.1` | `GET /poem/`, `GET /table/`, `GET /about/` | Status `200` (not `404`) and renders the corresponding page |
+| `test_sc_003_offline_no_external_assets` | `SC-003` / `A-07` | `GET` `/`, `/poem`, `/table`, `/about`, and `/static/style.css` | No external `http://` or `https://` asset references (fonts, scripts, CDNs) in HTML or CSS |
 
 ## Draft `pytest` Skeleton (For Review — Write to `tests/test_iteration1.py` After KT-1)
 

@@ -34,7 +34,7 @@ Deliver a static, offline-capable four-page personal card website (`kutsenkoda_v
 | Constitution Rule | Status | Notes |
 |---|---|---|
 | I. Spec as Source of Truth (`spec.md` free of tech choices) | PASS | Tech choices reside in `plan.md`; `spec.md` remains technology-agnostic |
-| II. Human-in-the-Loop & Clarifications (`S-01`–`S-05`, 2+ `question` Issues) | PENDING KT-1 | `S-01`–`S-05` resolved; 2+ GitHub Issues with `question` label must be opened before final KT-1 submission |
+| II. Human-in-the-Loop & Clarifications (`S-01`–`S-05`, 2+ `question` Issues) | PENDING KT-1 | `S-01`–`S-05` resolved; Issues [#4](https://github.com/XOMAKOST/sdd-site-v5/issues/4) and [#5](https://github.com/XOMAKOST/sdd-site-v5/issues/5) (`question`) filed and awaiting customer reply / KT-1 approval |
 | III. Traceability & Test-First (`FR-xx` → `T-yy` → commit → `test_ac_xx_y_...`) | PASS (Planned) | All 12 `AC-xx.y` mapped to `test_ac_xx_y_...` in [quickstart.md](quickstart.md) |
 | IV. Task Isolation & Session Discipline | PASS (Planned) | Will decompose into vertical slices in `tasks.md` after plan approval |
 | V. Language & Artifact Separation | PASS | Chat in Russian; SDD docs in English; Git commits in Russian |
@@ -57,7 +57,7 @@ specs/001-personal-card-site/
 ├── quickstart.md        # Phase 1 validation guide & test drafts (AC-01.1..AC-12.1)
 ├── contracts/
 │   └── http-routes.md   # Phase 1 HTTP route & error contract
-└── tasks.md             # Phase 2 task breakdown (created after plan review)
+└── tasks.md             # Phase 2 task breakdown (draft created)
 ```
 
 ### Source Code (target layout for post-KT-1 implementation)

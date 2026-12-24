@@ -43,8 +43,8 @@
 
 **Independent Test**: `pytest -k "ac_06_1 or ac_07_1"` passes and browser inspection confirms exact Variant 5 poem line breaks/punctuation and 4×4 table spans.
 
-- [ ] T-03 [P] [US2] [FR-01, FR-02, FR-03, FR-06] Vertical slice for `Стихотворение` (`/poem`): add `test_ac_06_1_poem_exact_variant5_rendering` (and extend `ac_01_1`–`ac_03_1` checks for `/poem`) in `tests/test_iteration1.py`; implement plain HTML `templates/poem.html` containing **only** the literal Variant 5 excerpt in `<section class="poem-excerpt">` (no author caption or extra poem title above the fragment per `S-03`) and add `GET /poem` route in `main.py`.
-- [ ] T-04 [P] [US2] [FR-01, FR-02, FR-03, FR-07] Vertical slice for `Таблица` (`/table`): add `test_ac_07_1_table_exact_variant5_geometry` (and extend `ac_01_1`–`ac_03_1` checks for `/table`) in `tests/test_iteration1.py`; implement plain HTML `templates/table.html` with 4×4 bordered table (`1`–`9` spans), add `.variant-table` border/cell styles in `static/style.css`, and add `GET /table` route in `main.py`.
+- [ ] T-03 [US2] [FR-01, FR-02, FR-03, FR-06] Vertical slice for `Стихотворение` (`/poem`): add `test_ac_06_1_poem_exact_variant5_rendering` (and extend `ac_01_1`–`ac_03_1` checks for `/poem`) in `tests/test_iteration1.py`; implement plain HTML `templates/poem.html` containing **only** the literal Variant 5 excerpt in `<section class="poem-excerpt">` (no author caption or extra poem title above the fragment per `S-03`) and add `GET /poem` route in `main.py`.
+- [ ] T-04 [US2] [FR-01, FR-02, FR-03, FR-07] Vertical slice for `Таблица` (`/table`): add `test_ac_07_1_table_exact_variant5_geometry` (and extend `ac_01_1`–`ac_03_1` checks for `/table`) in `tests/test_iteration1.py`; implement plain HTML `templates/table.html` with 4×4 bordered table (`1`–`9` spans), add `.variant-table` border/cell styles in `static/style.css`, and add `GET /table` route in `main.py`.
 
 **Checkpoint**: `/poem` and `/table` match Variant 5 specifications verbatim and pass all associated tests.
 
@@ -87,5 +87,5 @@
 
 1. **Gate**: Instructor approval of `spec.md` (**KT-1**) + user approval of `plan.md` & `tasks.md` MUST complete before starting `T-01`.
 2. **Sequential Core**: `T-01` (Setup) → `T-02` (`US1` Home page).
-3. **Parallelizable Story Slices**: `T-03` (`/poem`) and `T-04` (`/table`) can proceed in parallel after `T-02` (unless touching shared lines in `main.py` / `tests/test_iteration1.py`, in which case run sequentially in separate focused commits).
+3. **Story Slices (`US2`)**: `T-03` (`/poem`) and `T-04` (`/table`) are functionally independent after `T-02` and should run sequentially in separate focused commits since both modify `main.py` and `tests/test_iteration1.py`.
 4. **Completion Slices**: `T-05` (`/about` + full nav test) → `T-06` (`404`) → `T-07` (`405`, query params, trailing slashes) → `T-08` (Traceability & KT-2 verification).

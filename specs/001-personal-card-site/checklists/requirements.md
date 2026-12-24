@@ -21,7 +21,7 @@
 - [x] All acceptance scenarios are defined (`AC-01.1`–`AC-12.1`)
 - [x] Edge cases are identified
 - [x] Scope is clearly bounded (`Out of Scope (Iteration 1)`)
-- [x] Dependencies and assumptions identified (`A-01`–`A-08`)
+- [x] Dependencies and assumptions identified (`A-01`–`A-09`)
 
 ## Feature Readiness
 
