@@ -22,7 +22,8 @@
 
 ### Open Customer Questions (GitHub Issues with Label `question`)
 
-- *No customer Issues currently open. Before final KT-1 submission, at least 2 meaningful questions must be filed as GitHub Issues with the `question` label.*
+- **Issue [#4](https://github.com/XOMAKOST/sdd-site-v5/issues/4)** (`question`, open): Clarify whether the `Стихотворение` page may display a section heading above the Pushkin excerpt alongside the active nav/tab indicator (`FR-03`, `FR-06`) and whether any specific greeting content is required on `Главная` (`FR-04`).
+- **Issue [#5](https://github.com/XOMAKOST/sdd-site-v5/issues/5)** (`question`, open): Clarify the minimum required fields/contacts on `Обо мне` (`FR-08`) and confirm the Russian 404 error page with a return link to Home for unknown URLs (`FR-09`).
 
 ## User Scenarios & Testing *(mandatory)*
 

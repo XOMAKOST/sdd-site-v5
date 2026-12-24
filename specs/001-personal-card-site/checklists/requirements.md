@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No open customer/student clarification items remain (student decisions `S-01`–`S-05` resolved; customer GitHub Issues with `question` label to be filed before KT-1 submission)
+- [x] Customer clarification questions filed as GitHub Issues with `question` label ([Issue #4](https://github.com/XOMAKOST/sdd-site-v5/issues/4), [Issue #5](https://github.com/XOMAKOST/sdd-site-v5/issues/5); awaiting customer reply and KT-1 approval)
 - [x] Requirements are testable and unambiguous (EARS format `FR-01`–`FR-12`)
 - [x] Minimum Iteration 1 volume met (12 FRs >= 6 required; 4 undesirable-behavior `If ..., then ...` FRs)
 - [x] Success criteria are measurable
@@ -32,6 +32,6 @@
 
 ## Notes
 
-- Specification is updated with student decisions `S-01`–`S-05`.
-- Customer GitHub Issues with the `question` label (at least 2 per iteration) are pending creation before final KT-1 submission.
+- Specification is updated with student decisions `S-01`–`S-05` and links to open customer `question` Issues `#4` and `#5`.
+- Customer answers to Issues `#4` and `#5` will be reflected in `spec.md` once received.
 - Do NOT proceed to implementation code before instructor approval at **KT-1**.
