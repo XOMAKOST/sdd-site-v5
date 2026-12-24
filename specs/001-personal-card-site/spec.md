@@ -12,16 +12,17 @@
 
 ## Clarifications
 
-### Open Customer Questions (To Be Filed as GitHub Issues with Label `question`)
+### Session 2026-12-24 (Resolved Decisions & Open Customer Issues)
 
-- **Q-01 (Poem rendering fidelity)**: The brief states that the Poem page must show the Pushkin excerpt exactly as a browser displays the Variant 5 excerpt. Should the page preserve every literal rendering quirk of the Variant 5 source (mid-sentence paragraph breaks, comma at the start of a line, and two trailing dots `..`), or normalize typography while keeping the words? Should an author/title caption (e.g., "А. С. Пушкин") also be shown? *(Linked assumption: A-05; affects FR-06)*
-- **Q-02 (Unknown page address behavior)**: What should a visitor see when opening an address that does not exist on the site — a dedicated Russian error page (status 404) with navigation back to the Home page, or an automatic redirect to the Home page? *(Affects FR-09)*
-- **Q-03 (Active navigation indicator)**: How should the current page be marked in the navigation menu — visual highlight only while keeping it clickable, visual highlight with the current item non-clickable, and/or also mirrored in the page heading and browser tab title? *(Affects FR-03)*
+- **S-01 (Site title)**: Site header title is set to `kutsenkoda_v5` (contains variant number `5`). *(Affects FR-01, AC-01.1)*
+- **S-02 (About Me content)**: The `Обо мне` page is retained per customer brief and displays `Куценко Дмитрий Андреевич`, `Вариант 5`, email `d.drakus42@gmail.com`, and Telegram `@pres_Kosti`. *(Affects FR-08, AC-08.1)*
+- **S-03 (Poem rendering — settled)**: The `Стихотворение` page displays **only** the literal rendered Variant 5 excerpt with all original paragraph breaks, line breaks, spacing, leading comma, and trailing double dots `..`, with **no** author caption or extra title above the fragment. *(Affects FR-06, AC-06.1)*
+- **S-04 (Active page indicator)**: Each page indicates the current section both by visually highlighting the matching navigation menu item **and** by showing the current section name in the browser tab title (e.g., `Таблица — kutsenkoda_v5`) and page heading. *(Affects FR-03, AC-03.1)*
+- **S-05 (Unknown page address)**: Requesting a non-existent address shows a dedicated Russian 404 error page with a link back to the Home page. *(Affects FR-09, AC-09.1)*
 
-### Pending Student Decisions
+### Open Customer Questions (GitHub Issues with Label `question`)
 
-- **S-01 (Site title wording)**: Confirm exact Russian text for the header title containing variant number `5` (default assumption: «Личный сайт — Вариант 5»).
-- **S-02 (About Me public details)**: Confirm what non-sensitive details and contact methods to display publicly on the About Me page (name, group, university, email/handle, or placeholder values).
+- *No customer Issues currently open. Before final KT-1 submission, at least 2 meaningful questions must be filed as GitHub Issues with the `question` label.*
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -100,12 +101,12 @@ As a site visitor, I want clear and safe responses if I mistype a page address, 
 
 ### Functional Requirements *(EARS Format)*
 
-- **FR-01**: The system shall display a prominent site header containing the site title and the variant number `5` on every main page.
+- **FR-01**: The system shall display a prominent site header showing the exact site title `kutsenkoda_v5` (containing variant number `5`) on every main page.
 - **FR-02**: The system shall display a navigation menu directly beneath the site header on every main page containing exactly four items in order: `Главная`, `Стихотворение`, `Таблица`, and `Обо мне`.
-- **FR-03**: While a visitor is viewing one of the four main pages, the system shall visually mark the navigation menu item corresponding to the current page as active and leave the other three items unmarked.
+- **FR-03**: While a visitor is viewing one of the four main pages, the system shall indicate the current page both by visually marking the corresponding navigation menu item as active (leaving the other three items unmarked) and by including the current page name in the browser tab title and main page heading.
 - **FR-04**: When a visitor opens the site entry address, the system shall immediately display the Home page containing a welcoming greeting.
 - **FR-05**: When a visitor selects any navigation menu item, the system shall open the corresponding page (`Главная`, `Стихотворение`, `Таблица`, or `Обо мне`).
-- **FR-06**: When a visitor opens the `Стихотворение` page, the system shall display the Variant 5 Pushkin excerpt with exact rendered paragraphs, line breaks, words, and punctuation:
+- **FR-06**: When a visitor opens the `Стихотворение` page, the system shall display **only** the Variant 5 Pushkin excerpt with exact rendered paragraphs, line breaks, words, spacing, and punctuation (no author caption or extra title above the excerpt):
   - Paragraph 1, line 1: `О сколько нам открытий чудных`
   - Paragraph 1, line 2: `Готовят просвещенья`
   - Paragraph 2, line 1: `дух И опыт, сын ошибок`
@@ -122,7 +123,7 @@ As a site visitor, I want clear and safe responses if I mistype a page address, 
   - Cell `7`: column 2, row 4
   - Cell `8`: column 3, row 4
   - Cell `9`: column 4, row 4
-- **FR-08**: When a visitor opens the `Обо мне` page, the system shall display identifying information about the site owner and at least one contact method.
+- **FR-08**: When a visitor opens the `Обо мне` page, the system shall display the site owner's identifying information (`Куценко Дмитрий Андреевич`, `Вариант 5`) and contact methods (`d.drakus42@gmail.com` and Telegram `@pres_Kosti`).
 - **FR-09**: If a visitor requests a page address that does not exist, then the system shall return a not-found error state (status 404), display a clear Russian error message, and provide navigation back to the Home page.
 - **FR-10**: If a visitor sends an unsupported write action to any of the four informational pages, then the system shall reject the request with a method-not-allowed error state (status 405) without modifying any content.
 - **FR-11**: If a visitor accesses a valid page address with unknown extra query parameters, then the system shall ignore the unknown parameters and display the requested page normally without exposing internal error details.
@@ -130,14 +131,14 @@ As a site visitor, I want clear and safe responses if I mistype a page address, 
 
 ### Acceptance Criteria
 
-- **AC-01.1** (`FR-01`): **Given** the site is running, **When** a visitor opens any of the four main pages, **Then** a prominent header is displayed showing the site title with the number `5`.
+- **AC-01.1** (`FR-01`): **Given** the site is running, **When** a visitor opens any of the four main pages, **Then** a prominent header is displayed showing the exact title `kutsenkoda_v5`.
 - **AC-02.1** (`FR-02`): **Given** the site is running, **When** a visitor opens any of the four main pages, **Then** a navigation menu appears directly below the header containing `Главная`, `Стихотворение`, `Таблица`, and `Обо мне` in that exact order.
-- **AC-03.1** (`FR-03`): **Given** the site is running, **When** a visitor views each of the four main pages in turn, **Then** on each page exactly one navigation item—the item matching that page—is visibly marked as active.
+- **AC-03.1** (`FR-03`): **Given** the site is running, **When** a visitor views each of the four main pages in turn, **Then** on each page exactly one navigation item—the item matching that page—is visibly marked as active, and both the browser tab title (e.g., `Таблица — kutsenkoda_v5`) and page heading identify the current page.
 - **AC-04.1** (`FR-04`): **Given** the site is running, **When** a visitor opens the site entry address, **Then** the Home page is returned successfully (status 200) and displays a Russian welcome greeting.
 - **AC-05.1** (`FR-05`): **Given** a visitor is on the Home page, **When** the visitor clicks each navigation item (`Стихотворение`, `Таблица`, `Обо мне`, and back to `Главная`), **Then** each click loads the corresponding page successfully (status 200).
-- **AC-06.1** (`FR-06`): **Given** the site is running, **When** a visitor opens the `Стихотворение` page, **Then** the page displays all three paragraphs and exact line breaks/punctuation of the Variant 5 Pushkin excerpt (including `..` at the end and the leading comma before `парадоксов друг`).
+- **AC-06.1** (`FR-06`): **Given** the site is running, **When** a visitor opens the `Стихотворение` page, **Then** the page displays **only** the three paragraphs with exact line breaks/punctuation of the Variant 5 Pushkin excerpt (including `..` at the end and the leading comma before `парадоксов друг`), without any author caption or extra title above it.
 - **AC-07.1** (`FR-07`): **Given** the site is running, **When** a visitor opens the `Таблица` page, **Then** the table contains exactly 9 numbered cells (`1`–`9`) arranged in a 4-column by 4-row layout where cell `1` spans 3 rows in column 1, cell `3` spans 2 columns and 3 rows across columns 3–4, cells `2`, `4`, `5` stack vertically in column 2, and cells `6`, `7`, `8`, `9` fill row 4.
-- **AC-08.1** (`FR-08`): **Given** the site is running, **When** a visitor opens the `Обо мне` page, **Then** the page loads successfully (status 200) and displays both owner identification text and at least one contact method.
+- **AC-08.1** (`FR-08`): **Given** the site is running, **When** a visitor opens the `Обо мне` page, **Then** the page loads successfully (status 200) and displays `Куценко Дмитрий Андреевич`, `Вариант 5`, email `d.drakus42@gmail.com`, and Telegram `@pres_Kosti`.
 - **AC-09.1** (`FR-09`): **Given** the site is running, **When** a visitor requests a non-existent page address, **Then** the system responds with status 404, displays a clear Russian error message, and includes a link back to the Home page.
 - **AC-10.1** (`FR-10`): **Given** the site is running, **When** a visitor sends an unsupported write action to any of the four informational pages, **Then** the system responds with status 405.
 - **AC-11.1** (`FR-11`): **Given** the site is running, **When** a visitor opens a valid page with unexpected query parameters, **Then** the system responds with status 200 and displays the normal page content without error details.
@@ -173,10 +174,11 @@ As a site visitor, I want clear and safe responses if I mistype a page address, 
 ## Assumptions
 
 - **A-01**: All user-visible text (site title, navigation labels, welcome greeting, headings, About Me content, and error messages) is written in Russian to match the customer brief.
-- **A-02**: The site header uses the title «Личный сайт — Вариант 5» unless the student specifies different wording (`S-01`).
+- **A-02**: The site header uses the exact title `kutsenkoda_v5` (per student decision `S-01`).
 - **A-03**: The website runs locally and is launched using a single command (exact command and local address are governed by `.specify/memory/constitution.md`).
-- **A-04**: Because the repository is public, the `Обо мне` page will contain only non-sensitive details/contact info approved by the student (or safe placeholders until customized) (`S-02`).
-- **A-05**: The `Стихотворение` page reproduces the exact rendered appearance of the Variant 5 source excerpt verbatim, including mid-sentence paragraph breaks, the leading comma before `парадоксов друг`, and double dots `..` (pending customer confirmation in `Q-01`).
+- **A-04**: Public owner details and contact methods on the `Обо мне` page (`Куценко Дмитрий Андреевич`, `Вариант 5`, `d.drakus42@gmail.com`, `@pres_Kosti`) are explicitly approved by the student (`S-02`).
+- **A-05**: The `Стихотворение` page reproduces the exact rendered appearance of the Variant 5 source excerpt verbatim, including mid-sentence paragraph breaks, the leading comma before `парадоксов друг`, and double dots `..`, with no author caption or extra title (`S-03`).
 - **A-06**: The `Таблица` page displays cell borders and readable spacing so all 9 numbered cells and merged regions are immediately obvious visually.
 - **A-07**: All pages work completely offline with zero external resources (no external fonts, images, or scripts).
 - **A-08**: The site header and navigation menu are self-contained per page in Iteration 1; unifying them into a single shared layout is intentionally deferred to Iteration 2.
+- **A-09**: Unknown page addresses return a dedicated Russian 404 error page with a link back to the Home page (`S-05`), and the active page indicator combines highlighted menu styling with the current section name in the browser tab title and page heading (`S-04`).

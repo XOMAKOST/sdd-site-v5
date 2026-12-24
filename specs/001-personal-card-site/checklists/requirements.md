@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No open customer/student clarification items remain (`Q-01`–`Q-03` pending GitHub Issues; `S-01`–`S-02` pending student confirmation)
+- [ ] No open customer/student clarification items remain (student decisions `S-01`–`S-05` resolved; customer GitHub Issues with `question` label to be filed before KT-1 submission)
 - [x] Requirements are testable and unambiguous (EARS format `FR-01`–`FR-12`)
 - [x] Minimum Iteration 1 volume met (12 FRs >= 6 required; 4 undesirable-behavior `If ..., then ...` FRs)
 - [x] Success criteria are measurable
@@ -32,6 +32,6 @@
 
 ## Notes
 
-- Specification is ready for student review and customer clarification via GitHub Issues (`question` label).
+- Specification is updated with student decisions `S-01`–`S-05`.
+- Customer GitHub Issues with the `question` label (at least 2 per iteration) are pending creation before final KT-1 submission.
 - Do NOT proceed to implementation code before instructor approval at **KT-1**.
-- Once `Q-01`–`Q-03` (from instructor in GitHub Issues) and `S-01`–`S-02` (from student) are answered, update `spec.md` and mark the remaining checkbox above as complete.
